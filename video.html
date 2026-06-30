@@ -1,0 +1,77 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anniversary video</title>
+   <img class="background-image" src="IMAGE.HTML/image10.jpeg" alt="Anniversary Photo">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Playfair Display', serif;
+        }
+       .background-image {
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1; 
+            filter: brightness(0.6); 
+        }
+         .video-section {
+         display: flex;
+         flex-direction: row-reverse;
+         justify-content: space-around flex-end;
+         align-items: center;
+         margin: 40px 0;
+         padding-right: 10%;
+         }
+
+         .video-section video {
+          width: 50%;
+          height: 30%;
+          max-width: 700px;
+          left:70%;
+          border-radius: 10px;
+          box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+         }
+         .button-container {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 20%; 
+}
+.anniversary-btn {
+    padding: 10px 18px;
+    font-size: 2.1rem;
+    font-family: 'Playfair Display', serif;
+    color: #ffffff;
+    background-color: #d4a373; 
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+.anniversary-btn:hover {
+    background-color: #faedcd;
+    color: #d4a373;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+    </style>
+    </head>
+    <body>
+        <section class="video-section">
+            <video controls autoplay unmuted loop>
+                <source src="IMAGE.HTML/video1.mp4" type="video/mp4" width="700px">
+            </video>
+            <div class="button-container">
+                <a href="surprise.html" class="anniversary-btn">surprise</a>
+            </div>
+        </section>
+    </body>
+        </html>

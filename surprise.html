@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gift Surprise</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    background:linear-gradient(#ffdde1,#ee9ca7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    font-family:'Noto Sans Tamil',sans-serif;
+}
+
+/* Gift Box */
+
+.gift{
+    position:relative;
+    width:250px;
+    height:190px;
+    cursor:pointer;
+    transition:.8s;
+}
+
+.box{
+    width:250px;
+    height:190px;
+    background:#ff4d6d;
+    position:absolute;
+    bottom:0;
+    border-radius:8px;
+}
+
+.lid{
+    width:260px;
+    height:60px;
+    background:#ff758f;
+    position:absolute;
+    top:-50px;
+    left:-5px;
+    transition:1s;
+    transform-origin:left;
+    border-radius:8px;
+}
+
+.ribbon-v{
+    position:absolute;
+    width:25px;
+    height:190px;
+    background:white;
+    left:110px;
+}
+
+.ribbon-h{
+    position:absolute;
+    width:255px;
+    height:20px;
+    background:white;
+    top:80px;
+    left:-5px;
+}
+
+.gift.open .lid{
+    transform:rotate(-120deg);
+}
+
+/* Letter */
+
+.letter{
+    display:none;
+    position:absolute;
+    width:90%;
+    max-width:700px;
+    background:white;
+    padding:50px;
+    border-radius:10px;
+    box-shadow:0 0 25px rgba(0,0,0,.3);
+    text-align:center;
+}
+
+.line{
+    opacity:0;
+    font-size:10px;
+    margin:10px 0;
+    animation:show 1s forwards;
+}
+
+@keyframes show{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+.rose{
+
+    position:fixed;
+
+    top:-50px;
+
+    z-index:999;
+
+    pointer-events:none;
+
+    animation:fall linear forwards;
+
+}
+
+@keyframes fall{
+
+    0%{
+        transform:translateY(-50px) rotate(0deg);
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="gift" onclick="openGift()">
+
+<div class="lid"></div>
+
+<div class="box"></div>
+
+<div class="ribbon-v"></div>
+
+<div class="ribbon-h"></div>
+
+</div>
+
+<div class="letter" id="letter">
+
+<h2>💖 என் அன்பு கணவருக்கு 💖</h2>
+
+<div id="poem"></div>
+
+</div>
+
+<script>
+
+const poem=[
+
+"உன் வருகையால் என் வாழ்க்கை அழகானது💕...",
+
+"உன் சிரிப்பே என் உலகத்தின் வெளிச்சம்🫂🥰...",
+
+"உன் கையை பிடித்த நாளிலிருந்து🫰🏻💞...",
+
+"என் வாழ்க்கை முழுவதும் மகிழ்ச்சி மட்டுமே💕🥰...",
+
+"❤️என் வாழ்வில் எதிர்பாராத மாற்றமாய் வந்தாய்🫰🏻... ",
+
+"எதிர்பார்க்காத மாற்றங்கள் தந்தாய்💯...",
+
+"வாழ்வை அழகாய் வாழ ஆசை தந்தாய்🫶....",
+
+"அதுவும் உன்னுடன் வாழ🫂.....",
+
+"உன் மீது கொண்ட நம்பிக்கையில் காதல் கொண்டான்🫶....",
+
+"எங்கிருந்து வந்தது அந்த நம்பிக்கை🤔....",
+
+"ஒருவேளை காதல் கொண்டதினால் வந்ததோ அந்த நம்பிக்கை🤗.....",
+
+"எத்தனையோ பெண்கள் உன்னை நேசிக்க நீ என்னை நேசித்தாய்🫠😊....",
+
+"ஏன் என்று உனக்கு தெரியுமா?☺️.....",
+
+"அதுதானா காதல்😍.....",
+
+"நீ ஏன் மீது கொண்ட காதல் மிகவும் ஆழமானது என்று நான் அறிவேன்💯....",
+
+"எப்படி அணில் எங்கயோ இருந்த என்னை உன்னிடம் கொண்டு சேர்த்து இணைத்தது இந்த காதல்🥰♾️",
+
+"எப்பொழுதும் உன்னை ரசிப்பதை மட்டுமே விரும்பியே எனக்கு😍...",
+
+"உன்னை காதலிக்கவும் உன்னுடன் வாழவும் ஒரு வாய்ப்பு தந்தாய்👩‍❤️‍👨...",
+
+"எதிர்பாராத உறவாய் வந்தவன் நீ🤗...",
+
+"இப்பொழுது நீ என்னவன் என்பதில் நான் மகிழ்ச்சி கொள்கிறான்🫰🏻❤️...",
+
+"நினைத்து பாரத உறவைகிடைத்த உன்னை என் உயிரின் பாதியாக நினைக்கிறன்💯🫶..",
+
+"உன்னிடமிருந்து எனக்கு பணமும் வேண்டாம்,💯 நகையும் வேண்டாம்;🫂...",
+
+"அன்பான அரவணைப்பும், ஆறுதலாய் நீ தரும் ஒற்றை நெற்றி முத்தமமும் போதும் என் கள்வனே 💞...",
+
+"முடிவில்லா நம் காதலுக்கு முடிவவே இல்லை🤗💯...",
+
+"ஆகையால் இதனுடன் என் கவிதையய் மட்டும் முடித்துக்கொள்கிறேன்,  என் அன்புக் கணவனே.💞🫂..",
+
+"❤️உங்களை உயிராய் நேசிக்கும் உங்கள் அன்பு மனைவியின் 💞🥰இனிய திருமண நாள் வாழ்த்துக்கள் மாமா 💞😘"
+
+
+
+
+];
+
+function openGift(){
+
+document.querySelector(".gift").classList.add("open");
+
+setTimeout(()=>{
+
+document.querySelector(".gift").style.display="none";
+
+document.getElementById("letter").style.display="block";
+
+showPoem();
+
+},1000);
+
+}
+
+function showPoem(){
+
+let container=document.getElementById("poem");
+
+poem.forEach((text,index)=>{
+
+let p=document.createElement("p");
+
+p.className="line";
+
+p.style.animationDelay=(index*2)+"s";
+
+p.innerHTML=text;
+
+container.appendChild(p);
+
+});
+
+}
+
+function createRose() {
+
+    const rose = document.createElement("div");
+
+    rose.innerHTML = "🌹";
+
+    rose.classList.add("rose");
+
+    rose.style.left = Math.random() * window.innerWidth + "px";
+
+    rose.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    rose.style.fontSize = (20 + Math.random() * 20) + "px";
+
+    document.body.appendChild(rose);
+
+    setTimeout(() => {
+        rose.remove();
+    }, 10000);
+
+}
+
+setInterval(createRose, 300);
+
+</script>
+<audio id="bgMusic" autoplay loop muted>
+    <source src="IMAGE.HTML/audio1.mp4" type="audio/mp4">
+</audio>
+
+<script>
+const music = document.getElementById("bgMusic");
+
+document.addEventListener("click", () => {
+    music.muted = false;
+    music.play();
+}, { once: true });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anniversary Card</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+         <style>
+            body{
+                margin: 0;
+                padding: 0;
+            }
+             .container{
+                display: flex;
+                justify-content: center;
+                align-items: top;
+                min-height: 100vh;
+                background-image: url(IMAGE.HTML/image7.jpeg);
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+            }
+             p {
+                position: absolute;  
+                bottom: 50%;        
+                left: 50%;         
+                transform: translate(-50% , -50%); 
+                z-index: 100;        
+                color: black;      
+                font-size: 250px;     
+                font-weight: 250px;   
+                text-shadow: 10px 10px 8px rgba(0, 0, 0, 0.8);  
+                width: 90%;
+                text-align: right; 
+                font-family: Arial, Helvetica, sans-serif; 
+             }
+             .large-text{
+                font-size: 35px;
+             }
+             .wedding-btn {
+                position: absolute;
+                left: 80%;
+                 display:inline-block ;
+                 background-color: skyblue; 
+                 color: #ffffff;
+                 padding: 15px 20px; 
+                 font-size: 20px; 
+                 font-weight: bold; 
+                 text-decoration: none; 
+                 text-transform: uppercase; 
+                 margin-top: 300px; 
+                 border-radius: 4px; 
+                transition: all 0.3s ease; 
+                height: 5%;
+                width:10% ;
+                text-align: right;
+             }
+             .wedding-btn:hover {
+               background-color: skyblue; 
+               transform: translateY(-2px); 
+               box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); 
+             }
+             .sticker-container {
+               display: flex;
+               justify-content: left;
+              align-items: left;
+              background-color: #0c0f12; 
+               padding: 10px;
+               margin-top: 40%;
+             }
+
+             .sticker-img {
+              width: 150px;
+              max-width: 40%;
+              height: 50%;
+              left:20px;
+              border-radius: 12px;
+              filter: drop-shadow(0 0 4px #ffffff); 
+  
+             }
+             .bottom-pic{
+                position: absolute;
+                bottom: 20px;
+                right: 120px;
+                width: 150;
+                height: auto;
+                border-radius: 20px;
+                z-index: 10;
+             }
+         </style>
+         </head>
+         <boby>
+         <div class="container">
+            <img src="IMAGE.HTML/image8.JPG" alt="centered image"width="450">
+         <p class="large-text">🥰i'm right next to you,<br> you🫶 can give it <br>to me right now🫣</p>
+          <a href="video.html" class="wedding-btn">TOUCH ME👆</a> 
+          <img src="IMAGE.HTML/image9.jpeg" class="bottom-pic"alt="couple at bottom"width="220" height="20%">
+         </div>
+         </boby>
+         </html>

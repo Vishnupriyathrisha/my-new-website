@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anniversary Card</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <boby>
+         <img src="IMAGE.HTML/image4.jpeg"alt="discription of image"style="width:100%;hight:50%;"></img>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Playfair Display', serif;
+        }
+        .background-image {
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1; 
+            filter: brightness(0.6); 
+        }
+        .quote-container {
+            position: absolute;
+            top: 10%;
+            left: 25%;
+            transform: translate(-50%); 
+            text-align: center;
+            color: #ffffff; 
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            background-color: rgba(0, 0, 0, 0.3); 
+            border-radius: 15px;
+        }
+        .main-heading {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .italic-quote {
+            font-style: italic;
+            font-size: 1.4rem;
+            margin: 8px 0;
+        }
+
+        .bold-quote {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+
+        .cursive-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: #ffcc00; 
+            margin-top: 15px;
+        }
+        .divider {
+            width: 60%;
+            height: 1px;
+            background-color: #ffffff;
+            margin: 20px auto;
+            position: relative;
+        }
+        .single-question-container {
+            position: absolute;
+            top: 20%;
+            right: 5%;
+            transform: translateY(-50%);
+            text-align: right;
+            color: #ffffff;
+            width: 42%;
+            max-width: 480px;
+            padding: 25px;
+            background-color: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            display: flex;
+            justify-content: flex-end; 
+            align-items: center;
+            flex-direction: column;
+            gap: 15px; 
+            margin: 20px 0;
+        }
+.question-title{
+    font-size: 1.6rem;
+    color:#ffcc00;
+    margin: 0;
+    border-bottom: 1px solid rgba(255 ,255, 255 ,0.2);
+    padding-bottom: 10px;
+    text-transform: uppercase;
+    font-weight: 700;
+    text-align: center;
+}
+.anniversary-question {
+    font-family: 'Arial', sans-serif;
+    font-size: 1.15rem;
+    color: #ffffff; 
+    text-align: right; 
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+.answer-box {
+    display: block;
+    width: 100%;
+    height: 90px; 
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background-color: rgba(255, 255, 255, 0.15); 
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1rem;
+    resize: none; 
+    box-sizing: border-box;
+    outline: none;
+}
+.answer-box::placeholder {
+    color: #cccccc;
+}
+.selection-container {
+     position: absolute;
+            top: 55%;
+            right: 5%;
+            transform: translateY(-20%);
+            text-align: right;
+            color: #ffffff;
+            width: 40%;
+            max-width: 500px;
+            padding: 50px;
+            background-color: rgba(0, 0, 0, 0.4);
+            border-radius: 3px;
+            display: flex;
+            justify-content: flex-end; 
+            align-items: bottom;
+            flex-direction: row;
+            gap: 8px; 
+            margin: 2px 0;
+            margin-top: 8px;
+            flex-wrap: wrap;
+}
+
+.selection-container p {
+    font-family: 'Arial', sans-serif;
+    font-size: 1.15rem;
+    color: #ffffff; 
+    text-align: center; 
+    line-height: 1.4;
+    margin-top: 20px;
+}
+.sticker-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #0c0f12; 
+  padding: 10px;
+  margin-top: 120px;
+}
+
+.sticker-img {
+  width: 250px;
+  max-width: 40%;
+  height: 30%;
+  border-radius: 12px;
+  filter: drop-shadow(0 0 4px #ffffff); 
+  
+}
+.selection-container a {
+            display: inline-block;
+            text-decoration: none;
+            margin-right: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            vertical-align: middle;
+        }
+        .selection-container a:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(255, 75, 92, 0.3); 
+        }
+        .selection-container a:active {
+            transform: scale(0.98);
+        }
+        .selection-container img {
+            display: block;
+            width: 160px;
+            height: auto;
+            object-fit: contain;
+            border: 2px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+        .selection-container a:hover img {
+            border-color: #ff4b5c;
+        }
+
+.bubbles{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+.bubbles span{
+    position:absolute;
+    top:-100px;
+    width:50px;
+    height:50px;
+    background:rgba(255,105,180,0.6);
+    border-radius:50%;
+    border:2px solid rgba(255,105,180,0.9);
+    animation:floatAround 8s ease-in-out infinite alternate;
+}
+.bubbles span{
+    position:absolute;
+    top:-100px;
+    width:50px;
+    height:50px;
+    background:rgba(255,105,180,0.6);
+    border-radius:50%;
+    border:2px solid rgba(255,105,180,0.9);
+    animation:fall 10s linear infinite;
+}
+@keyframes floatAround{
+    0%{
+        transform:translateY(0,0);
+    }
+    50%{
+        transform: translate(20px, -40px);
+    }
+    100%{
+        transform:translateY(-15px, 20px);
+    }
+}
+@keyframes fall{
+    0%{
+        transform:translateY(-100px) scale(0.5);
+        opacity: 0;
+    }
+    10%{
+        opacity: 1;
+    }
+    100%{
+        transform:translateY(110vh)scale(1.2);
+        opacity: 0;
+    }
+}
+</style>
+</body>
+    <img class="background-image" src="IMAGE.HTML/image4.jpeg" alt="Anniversary Photo">
+    <div class="quote-container">
+        <div class="main-heading">1 Year <br> of Marriage</div>
+        <div class="italic-quote">12 months of understanding</div>
+        <div class="bold-quote">over 52 weeks together</div>
+        <div class="italic-quote">365 days of hugs</div>
+        <div class="bold-quote">8,760 hours of love</div>
+        <div class="italic-quote">525,600 minutes of laughter</div>
+        <div class="bold-quote">31,536,000 seconds of friendship</div>
+        <div class="italic-quote">1 blessed family</div>
+        <div class="bold-quote">one year down, forever to go</div>
+        <div class="divider"></div>
+        <div class="cursive-title">Happy 1st Anniversary</div>
+    </div>
+    <div class="single-question-container">
+        <div class="question-title">Anniversary Question</div>
+    <p class="anniversary-question">
+        What is your favorite moment of this<br>
+         first year together?
+    </p>
+    <textarea class="answer-box" placeholder="type your answer here mama...."></textarea>
+         </div>
+         <div class ="selection-container">
+            <p>❤️When celebrating an anniversary,❤️do you prefer starting first with this year ❤️a hug or ❤️a kiss?</p>
+            <a href="happy.html">
+            <img src="IMAGE.HTML/image5.png"alt="our memery" width="150">
+            </a>
+            <a href="happy.html">
+            <img src="IMAGE.HTML/image6.png"alt="our memery" width="160">
+        </a> 
+        </div>
+        <div class="bubbles">
+        <span style="left:5%; animation-delay:0s;"></span>
+        <span style="left:15%; animation-delay:1s;"></span>
+        <span style="left:25%; animation-delay:2s;"></span>
+        <span style="left:35%; animation-delay:3s;"></span>
+        <span style="left:45%; animation-delay:1.5s;"></span>
+        <span style="left:55%; animation-delay:2.5s;"></span>
+        <span style="left:65%; animation-delay:4s;"></span>
+        <span style="left:75%; animation-delay:3.5s;"></span>
+        <span style="left:85%; animation-delay:5s;"></span>
+        <span style="left:95%; animation-delay:2s;"></span>
+        <span style="left:10%; animation-delay:0.5s;"></span>
+        <span style="left:20%; animation-delay:1.8s;"></span>
+        <span style="left:30%; animation-delay:2.3s;"></span>
+        <span style="left:40%; animation-delay:3.1s;"></span>
+        <span style="left:50%; animation-delay:1.1s;"></span>
+        <span style="left:60%; animation-delay:2.6s;"></span>
+        <span style="left:70%; animation-delay:4.5s;"></span>
+        <span style="left:80%; animation-delay:3.8s;"></span>
+        <span style="left:90%; animation-delay:5.4s;"></span>
+        <span style="left:98%; animation-delay:2.7s;"></span>
+        </div>
+        <div class="bubbles">
+    <span style="top: 20%; left: 15%; animation-delay: 0s; animation-duration: 6s;"></span>
+    <span style="top: 50%; left: 40%; animation-delay: 2s; animation-duration: 9s;"></span>
+    <span style="top: 75%; left: 70%; animation-delay: 4s; animation-duration: 7s;"></span>
+    <span style="top: 30%; left: 80%; animation-delay: 1s; animation-duration: 11s;"></span>
+    <span style="top: 20%; left: 5%; animation-delay: 3s; animation-duration: 5s;"></span>
+    <span style="top: 50%; left: 10%; animation-delay: 5s; animation-duration: 8s;"></span>
+    <span style="top: 75%; left: 60%; animation-delay: 3.5s; animation-duration: 10s;"></span>
+    <span style="top: 30%; left: 25%; animation-delay: 2.5s; animation-duration: 12s;"></span>
+    </div>
+
+
+        
